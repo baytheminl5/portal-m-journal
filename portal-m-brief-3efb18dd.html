@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>认识 2026 世界杯 · 入口介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f1f3f4;
+            color: #1e2a36;
+            line-height: 1.7;
+            padding: 2rem 1rem;
+        }
+
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* Hero segment — 开场短句 */
+        .hero {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2.8rem 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+            border: 1px solid #e6e9ed;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #0f1e2b;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #3f525f;
+            border-top: 1px solid #e0e4ea;
+            padding-top: 1rem;
+            margin-top: 0.4rem;
+            display: inline-block;
+        }
+
+        /* 承接段落卡片 */
+        .context-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem 2.2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+            border: 1px solid #e6e9ed;
+            margin-bottom: 1.8rem;
+        }
+
+        .context-card p {
+            margin-bottom: 1.2rem;
+            font-size: 1.02rem;
+        }
+
+        .context-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-link {
+            font-weight: 500;
+            color: #0a5e8a;
+            text-decoration: none;
+            border-bottom: 2px solid rgba(10, 94, 138, 0.25);
+            transition: border-color 0.2s;
+        }
+
+        .highlight-link:hover {
+            border-bottom-color: #0a5e8a;
+        }
+
+        /* 特点列表 — 卡中卡 */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.8rem 0 0.6rem;
+        }
+
+        .feature-item {
+            background: #f6f8fa;
+            border-radius: 16px;
+            padding: 1.2rem 1.4rem;
+            border: 1px solid #e9edf2;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            transition: box-shadow 0.2s;
+        }
+
+        .feature-item:hover {
+            box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+        }
+
+        .feature-item strong {
+            display: block;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #1e2a36;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-item span {
+            font-size: 0.95rem;
+            color: #516574;
+        }
+
+        /* 温和结尾区块 */
+        .gentle-outro {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem 2.2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+            border: 1px solid #e6e9ed;
+            margin-bottom: 1.8rem;
+        }
+
+        .gentle-outro h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #0f1e2b;
+            margin-bottom: 1rem;
+        }
+
+        .gentle-outro p {
+            margin-bottom: 0.8rem;
+            color: #2d3d4b;
+        }
+
+        .gentle-outro p:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-mini {
+            margin-top: 1.6rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e9edf2;
+        }
+
+        .faq-mini details {
+            margin-bottom: 0.6rem;
+        }
+
+        .faq-mini summary {
+            font-weight: 500;
+            cursor: pointer;
+            color: #1e2a36;
+            padding: 0.4rem 0;
+        }
+
+        .faq-mini details p {
+            margin: 0.5rem 0 0 0.4rem;
+            padding-left: 0.6rem;
+            border-left: 2px solid #d0d8e0;
+            color: #3f525f;
+        }
+
+        .footnote {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6b7d8b;
+            padding: 1rem 0 0.2rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body {
+                padding: 1.2rem 0.8rem;
+            }
+
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .hero .sub {
+                font-size: 1rem;
+            }
+
+            .context-card,
+            .gentle-outro {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .feature-item {
+                padding: 1rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 开场短句 -->
+    <div class="hero">
+        <h1>一个站点，关于 2026 世界杯</h1>
+        <div class="sub">给想快速确认它用途的人 · 简明说明页</div>
+    </div>
+
+    <!-- 承接段落 — 用途识别 -->
+    <div class="context-card">
+        <p>
+            如果你刚来到 <strong>portal-m-worldcup.com</strong>，最直接的问题是：这个网站做什么？  
+            从名字看，它围绕 <a href="https://portal-m-worldcup.com" class="highlight-link">2026世界杯</a> 展开，更像一个信息集合与指引点。  
+            不是官方赛事源，而是由维护者整理、供人查阅的世界杯相关内容页面。
+        </p>
+        <p>
+            你可以把它理解成一个轻量的专题站——聚合赛程脉络、球队背景、举办城市等基础材料，省去在多个页面间反复跳转的麻烦。  
+            对临时想了解下届世界杯概况的人来说，这样的页面往往比散落的信息更省力。
+        </p>
+    </div>
+
+    <!-- 特点列表 — 用卡片展示网站的几个侧面 -->
+    <div class="context-card">
+        <div style="font-weight: 500; font-size: 1.05rem; margin-bottom: 0.6rem; color: #0f1e2b;">这个站点侧重什么</div>
+        <div class="feature-grid">
+            <div class="feature-item">
+                <strong>时间线整理</strong>
+                <span>预选赛阶段、决赛圈节点、抽签与分组日程，以清晰次序呈现。</span>
+            </div>
+            <div class="feature-item">
+                <strong>参赛队伍一览</strong>
+                <span>已确定出线的球队、待定席位、各大洲名额分布，持续更新。</span>
+            </div>
+            <div class="feature-item">
+                <strong>举办城市速览</strong>
+                <span>北美三国的承办球场与城市简介，便于了解地理与场地信息。</span>
+            </div>
+            <div class="feature-item">
+                <strong>轻量导航</strong>
+                <span>首页作为中心索引，链接分类清晰，不需要反复搜索。</span>
+            </div>
+        </div>
+        <p style="margin-top: 1.2rem; font-size: 0.95rem; color: #516574;">
+            每个模块都保持简洁，不堆砌冗余数据，适合快速浏览。
+        </p>
+    </div>
+
+    <!-- 温和结尾 + FAQ 摘要 -->
+    <div class="gentle-outro">
+        <h2>一些你可能想问的</h2>
+        <p>
+            这个站和官方 FIFA 网站无关，也不提供直播或票务服务。它更像一个由爱好者或信息整理者维护的参考页面，
+            核心目的是让人用更少的时间抓住 <a href="https://portal-m-worldcup.com" class="highlight-link">2026世界杯</a> 的关键轮廓。
+        </p>
+
+        <div class="faq-mini">
+            <details>
+                <summary>内容多久更新一次？</summary>
+                <p>根据预选赛进程与正式公告不定期刷新，重大节点（抽签、席位确定）会优先补充。</p>
+            </details>
+            <details>
+                <summary>手机上看方便吗？</summary>
+                <p>页面采用自适应布局，手机和平板都能正常阅读，卡片会纵向排列。</p>
+            </details>
+            <details>
+                <summary>有更多详细资料吗？</summary>
+                <p>站点内每个栏目都配有简短说明，深入数据可参考链接中附带的来源。首页保持轻量，不做信息轰炸。</p>
+            </details>
+        </div>
+
+        <p style="margin-top: 1.2rem; color: #3f525f;">
+            如果你只是想确认站点用途，上面这些应该已经够用。页面没有花哨的功能，但该有的结构都放在那里了。
+        </p>
+    </div>
+
+    <div class="footnote">
+        立足 2026 · 一个整理过的信息索引
+    </div>
+
+</div>
+</body>
+</html>
