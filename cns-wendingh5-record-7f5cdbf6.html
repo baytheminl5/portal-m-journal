@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>问鼎h5 · 信息卡片介绍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: linear-gradient(145deg, #fff0e6 0%, #fce4d6 70%, #fddbc8 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1.5rem;
+      color: #2b1e16;
+    }
+
+    .page-wrap {
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    /* 主视觉区域 */
+    .hero {
+      text-align: center;
+      padding: 2.8rem 1.8rem 1.8rem;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(6px);
+      border-radius: 48px 48px 36px 36px;
+      margin-bottom: 2.4rem;
+      box-shadow: 0 12px 28px -8px rgba(180, 100, 60, 0.20);
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      background: linear-gradient(135deg, #7f3e1d, #b55a2d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #5e3e2b;
+      max-width: 640px;
+      margin: 0.6rem auto 0;
+      line-height: 1.6;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      background: #dda27e30;
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      color: #7a4b30;
+      backdrop-filter: blur(2px);
+      border: 1px solid #eaccb9;
+    }
+
+    /* 卡片网格 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin: 2.2rem 0;
+    }
+
+    .card {
+      background: #ffffffec;
+      backdrop-filter: blur(2px);
+      border-radius: 32px;
+      padding: 1.8rem 1.5rem 1.5rem;
+      box-shadow: 0 4px 16px rgba(170, 100, 55, 0.08), 0 1px 4px rgba(110, 60, 30, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.2s;
+      border: 1px solid rgba(255, 220, 200, 0.5);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 26px -10px rgba(130, 70, 35, 0.16);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: #532f1c;
+      border-left: 4px solid #c27e55;
+      padding-left: 0.7rem;
+    }
+
+    .card p {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #3d2a1d;
+      margin-bottom: 0.4rem;
+    }
+
+    .card .meta-list {
+      list-style: none;
+      margin-top: 0.6rem;
+    }
+
+    .card .meta-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .card .meta-list li::before {
+      content: "·";
+      font-weight: bold;
+      color: #b86d44;
+      font-size: 1.2rem;
+    }
+
+    .card-soft {
+      background: #fefcfae5;
+    }
+
+    /* 自然链接段落 (可内嵌 a) */
+    .linked-section {
+      background: #ffffffd9;
+      backdrop-filter: blur(4px);
+      border-radius: 40px;
+      padding: 2rem 2.2rem;
+      margin: 2.2rem 0 1.8rem;
+      box-shadow: 0 6px 18px rgba(130, 75, 40, 0.07);
+      border: 1px solid #f7e3d6;
+    }
+
+    .linked-section p {
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 1.1rem;
+      color: #321f15;
+    }
+
+    .linked-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: #b1582b;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.15s;
+      border-bottom: 1px solid transparent;
+    }
+
+    a:hover {
+      color: #7f3e1d;
+      border-bottom-color: #c2794f;
+    }
+
+    .btn-like-link {
+      display: inline-block;
+      background: #f2d4c0;
+      padding: 0.4rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 500;
+      color: #4f2e1b;
+      border: none;
+      box-shadow: 0 3px 8px rgba(150, 80, 40, 0.08);
+      transition: background 0.2s, transform 0.1s;
+      text-decoration: none;
+      border-bottom: 0;
+    }
+
+    .btn-like-link:hover {
+      background: #ebc3aa;
+      transform: scale(0.98);
+      border-bottom: 0;
+      color: #3e2417;
+    }
+
+    .faq-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 2rem;
+      background: #fffdfb;
+      padding: 1.5rem 1.8rem;
+      border-radius: 36px;
+      margin: 2rem 0 1.2rem;
+      border: 1px solid #eddaca;
+    }
+
+    .faq-mini summary {
+      font-weight: 600;
+      color: #4b2d1c;
+      cursor: default;
+      margin-bottom: 0.2rem;
+      font-size: 1rem;
+    }
+
+    .faq-mini p {
+      font-size: 0.92rem;
+      color: #442e20;
+      margin-top: 0.15rem;
+    }
+
+    .trust-note {
+      background: #dba87d20;
+      border-radius: 28px;
+      padding: 1.2rem 1.8rem;
+      font-size: 0.95rem;
+      color: #3f271a;
+      border: 1px solid #eacbb8;
+      line-height: 1.6;
+      margin: 1.6rem 0;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 2rem 1rem 0.8rem;
+      font-size: 0.9rem;
+      color: #5a3c28;
+      border-top: 1px solid #dbb6a0;
+      margin-top: 3rem;
+    }
+
+    .footer-note span {
+      background: #ffffffa0;
+      padding: 0.1rem 0.6rem;
+      border-radius: 30px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 1.2rem 1rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .card-grid {
+        gap: 1.2rem;
+      }
+      .linked-section {
+        padding: 1.5rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- 主视觉 + 站点头衔 -->
+  <div class="hero">
+    <h1>问鼎h5 · 站点导览</h1>
+    <p>一个以实用与探索为基调的轻量信息站，围绕数字工具、生活效率与内容整合，提供平实的参考与索引。</p>
+    <div class="hero-tag">可信 · 持续 · 生活化视角</div>
+  </div>
+
+  <!-- 信息卡片：用途 + 特点 + 人群 + 场景 -->
+  <div class="card-grid">
+    <div class="card">
+      <h3>📋 站点用途</h3>
+      <p>聚合日常中值得关注的工具思路、轻量知识片段与资源线索。不追逐热点，更在意内容本身的质感与复用价值。</p>
+      <ul class="meta-list">
+        <li>分类索引与实用推荐</li>
+        <li>工具类内容整理</li>
+        <li>轻阅读与效率提示</li>
+      </ul>
+    </div>
+    <div class="card card-soft">
+      <h3>🧑‍🌾 适合人群</h3>
+      <p>习惯自主检索、对数字生活有好奇心的普通使用者。不限行业，只要你想在繁杂信息中快速找到靠谱的参考点。</p>
+      <ul class="meta-list">
+        <li>日常办公 / 学习场景</li>
+        <li>个人站点与内容探索</li>
+        <li>轻量化信息使用者</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🎯 内容特点</h3>
+      <p>卡片式呈现，克制但不断更。每篇内容都经过筛选与重述，力求用平实的语言降低理解门槛。</p>
+      <ul class="meta-list">
+        <li>段落短、重点突出</li>
+        <li>避免夸张话术</li>
+        <li>持续积累，不追风口</li>
+      </ul>
+    </div>
+    <div class="card card-soft">
+      <h3>📌 典型场景</h3>
+      <p>周末翻阅、碎片时间浏览、寻找工具灵感。也可以作为内容引子，拓展自己的兴趣路径。</p>
+      <ul class="meta-list">
+        <li>快速浏览 / 标记</li>
+        <li>内容启发与记录</li>
+        <li>轻松浏览，无压力</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 自然链接段落 —— 嵌入问鼎h5 -->
+  <div class="linked-section">
+    <p>如果你平时习惯通过不同站点获取工具灵感，不妨把 <a href="https://cns-wendingh5.com">问鼎h5</a> 作为一个安静的备选项。这里的更新频率适中，内容偏向实用与生活工具，不会有信息轰炸的感觉。</p>
+    <p>很多人把它当作一个补充型信息角落——在需要换个思路或找点轻内容时，翻一翻或许就有新发现。它不是万能的，但足够真诚。</p>
+    <p style="margin-top: 0.8rem;">
+      <a href="https://cns-wendingh5.com" class="btn-like-link">问鼎h5</a>
+    </p>
+  </div>
+
+  <!-- 可信说明 + FAQ 摘要混合 -->
+  <div class="faq-mini">
+    <div style="flex:1; min-width:160px;">
+      <summary>站点背景可靠吗？</summary>
+      <p>内容由个人维护，基于公开信息整理。不接软广，不编造数据，每则内容都附有可查来源或实践说明。</p>
+    </div>
+    <div style="flex:1; min-width:160px;">
+      <summary>更新频率如何？</summary>
+      <p>不固定，但平均每周会补充或修订 1-2 条内容。没有推送压力，所有内容都经过二次打磨。</p>
+    </div>
+    <div style="flex:1; min-width:160px;">
+      <summary>是否收费？</summary>
+      <p>完全免费，无隐藏付费或会员墙。你可以自由浏览，也欢迎提出建议（站点内可找到反馈入口）。</p>
+    </div>
+  </div>
+
+  <!-- 可信补充提示 -->
+  <div class="trust-note">
+    <strong>💬 关于可信度的说明：</strong> 该站不进行任何形式的诱导分享、虚假承诺或流量劫持。所有链接与推荐均基于真实使用体验，如有个别外部链接失效，会在下一轮更新中修正。
+  </div>
+
+  <!-- 页脚 -->
+  <div class="footer-note">
+    <span>内容卡片 · 暖色版本 · 仅作为站点介绍页</span><br>
+    <span style="display: inline-block; margin-top: 0.3rem; opacity: 0.75;">创作种子 · 自然索引样式</span>
+  </div>
+
+</div>
+</body>
+</html>
